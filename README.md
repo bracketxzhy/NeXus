@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="website/public/media/icon.png" alt="NeXus" width="80" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="website/public/media/nexus-wordmark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="website/public/media/nexus-wordmark-light.png" />
+    <img src="website/public/media/nexus-wordmark.png" alt="NeXus" width="240" />
+  </picture>
 </p>
 
 <h1 align="center">NeXus</h1>

@@ -1,5 +1,5 @@
 import { homeStory } from './home-story.mjs';
-import { extraPages, guides, providers } from './guides.mjs';
+import { extraPages, guides, providers, setupScreens } from './guides.mjs';
 import { moduleCopy, modules, slug } from './modules.mjs';
 import { content, views } from './content.mjs';
 
@@ -40,10 +40,20 @@ function calendarDemo(lang) {
 }
 export const calendarViews = ['calendar-week', 'calendar', 'calendar-year', 'calendar-event'];
 
+function setupTimeline(lang, items) {
+  const label = guides[lang].setupPreview;
+  const full = content[lang].experience.full;
+  return `<div class="setup-timeline"><ol class="reading-steps">${items.map(([name, text], i) => {
+    const image = screen(`setup-${setupScreens[i]}`);
+    const alt = `${name} — ${label}`;
+    return `<li><div class="setup-copy"><h2>${escape(name)}</h2><p>${escape(text)}</p></div><a class="setup-media" href="${image}" aria-label="${escape(`${full}: ${name}`)}"><img class="capture" src="${image}" width="1440" height="900" loading="lazy" decoding="async" alt="${escape(alt)}"></a></li>`;
+  }).join('')}</ol></div>`;
+}
+
 function resource(lang, key) {
   const g = guides[lang];
   const [label, title, intro, items, compatible, explanation] = g[key];
-  return `<section class="shell detail resource"><a class="module-link back-link" href="${route(lang)}#${key}">‹ ${escape(g.back)}</a><p class="section-label">${escape(label)}</p><h1>${escape(title)}</h1><p class="lede">${escape(intro)}</p>${key === 'guide' ? `<div class="setup-timeline">${steps(items)}</div>` : `<ul class="provider-list">${providers.map(([name, url]) => `<li><h2>${escape(name)}</h2><a class="module-link" href="${url}">${escape(items)} ${icon('external')}</a></li>`).join('')}<li><h2>${escape(compatible)}</h2><p class="lede">${escape(explanation)}</p></li></ul>`}</section>`;
+  return `<section class="shell detail resource"><a class="module-link back-link" href="${route(lang)}#${key}">‹ ${escape(g.back)}</a><p class="section-label">${escape(label)}</p><h1>${escape(title)}</h1><p class="lede">${escape(intro)}</p>${key === 'guide' ? setupTimeline(lang, items) : `<ul class="provider-list">${providers.map(([name, url]) => `<li><h2>${escape(name)}</h2><a class="module-link" href="${url}">${escape(items)} ${icon('external')}</a></li>`).join('')}<li><h2>${escape(compatible)}</h2><p class="lede">${escape(explanation)}</p></li></ul>`}</section>`;
 }
 
 function homeHighlights(t, lang) {

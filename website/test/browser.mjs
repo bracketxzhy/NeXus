@@ -104,8 +104,8 @@ try {
     await page.waitForURL(home + localePath);
     assert.equal(await page.locator('.hero-kicker, .window-bar').count(), 0);
     assert.equal(await page.locator('.window-dots').count(), 0);
-    assert.equal(await page.locator('.header').evaluate((item) => getComputedStyle(item).borderBottomWidth), '1px');
-    assert.equal(await page.locator('.header').evaluate((item) => item.getBoundingClientRect().height), 53);
+    assert.equal(await page.locator('.header').evaluate((item) => getComputedStyle(item).borderBottomWidth), '0px');
+    assert.equal(await page.locator('.header').evaluate((item) => item.getBoundingClientRect().height), 52);
     await page.evaluate(() => window.scrollTo({ top: 220, behavior: 'instant' }));
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.hero-window')).transform !== 'matrix(1, 0, 0, 1, 0, 0)');
     await page.locator('.workflow-demo').scrollIntoViewIfNeeded();
@@ -116,7 +116,7 @@ try {
     await page.mouse.move(750, 360);
     await page.mouse.wheel(0, 350);
     await page.waitForFunction(() => document.querySelector('[data-step="1"]').getAttribute('aria-pressed') === 'true');
-    assert.ok(flowTitle.y >= 53 && flowPreview.y + flowPreview.height <= 820);
+    assert.ok(flowTitle.y >= 52 && flowPreview.y + flowPreview.height <= 820);
     assert.ok(Math.abs((await page.locator('#flow-title').boundingBox()).y - flowTitle.y) <= 2);
     assert.ok(Math.abs((await page.locator('#workflow-preview').boundingBox()).y - flowPreview.y) <= 2);
     assert.ok((await page.locator('.workflow-demo ol').boundingBox()).y < flowNav.y);
@@ -161,6 +161,15 @@ try {
     await page.locator('#guide .heading .module-link').click();
     assert.equal(page.url(), `${home}${localePath}guide/`);
     assert.equal(await page.locator('.setup-timeline li').count(), 6);
+    for (const width of [1280, 375]) {
+      await page.setViewportSize({ width, height: 820 });
+      for (const image of await page.locator('.setup-media img').all()) {
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((item) => item.decode());
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    }
+    await page.setViewportSize({ width: 1280, height: 820 });
     await page.goto(`${home}${localePath}#ai`);
     await page.locator('#ai .module-link').click();
     assert.equal(page.url(), `${home}${localePath}ai/`);

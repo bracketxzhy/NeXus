@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { dist } from '../scripts/build.mjs';
 import { base, origin, repo } from '../src/page.mjs';
+import { guides, setupScreens } from '../src/guides.mjs';
 import { content, views } from '../src/content.mjs';
 
 function keys(value, prefix = '') {
@@ -37,8 +38,17 @@ for (const [locale, directory] of [['en', ''], ['zh-CN', 'zh-cn/']]) {
   });
 }
 
+test('Each first-launch guide pairs the six steps with real image assets', async () => {
+  for (const [lang, directory] of [['en', ''], ['zh-CN', 'zh-cn']]) {
+    const html = await readFile(join(dist, directory, 'guide', 'index.html'), 'utf8');
+    assert.equal(guides[lang].guide[3].length, setupScreens.length);
+    const images = [...html.matchAll(/<img class="capture" src="\/NeXus\/media\/(setup-[\w-]+\.webp)"/g)].map(([, file]) => file);
+    assert.deepEqual(images, setupScreens.map((step) => `setup-${step}.webp`));
+  }
+});
+
 test('All shipped images exist and have a bounded download size', async () => {
-  for (const file of [...views.map((view) => `${view}.webp`), 'nexus-wordmark.png', 'nexus-wordmark-light.png', 'icon.png', 'social.jpg']) {
+  for (const file of [...views.map((view) => `${view}.webp`), ...setupScreens.map((step) => `setup-${step}.webp`), 'nexus-wordmark.png', 'nexus-wordmark-light.png', 'icon.png', 'social.jpg']) {
     const { size } = await stat(join(dist, 'media', file));
     assert.ok(size > 0 && size < 450_000, `${file}: ${size} bytes`);
   }

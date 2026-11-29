@@ -37,7 +37,7 @@ p, h1, h2, h3, figure { margin: 0; }
 .skip { position: fixed; z-index: 5; top: 8px; left: 8px; padding: 12px; background: var(--surface); transform: translateY(-150%); }
 .skip:focus { transform: none; }
 
-.header { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--line); background: var(--paper); transition: background-color var(--motion); }
+.header { position: sticky; top: 0; z-index: 3; background: var(--paper); transition: background-color var(--motion); }
 @supports (backdrop-filter: blur(1px)) {
   .header { background: color-mix(in srgb, var(--paper) 72%, transparent); backdrop-filter: blur(18px); }
   .header[data-scrolled] { background: color-mix(in srgb, var(--paper) 65%, transparent); }
@@ -203,10 +203,14 @@ h3 { font-size: clamp(1.25rem, 2.6vw, 2.03rem); font-weight: 650; letter-spacing
 .calendar-demo h2 { margin-top: 0; font-size: clamp(1.8rem, 4vw, 3.2rem); }
 .calendar-demo .view-links { margin-bottom: 22px; }
 .calendar-caption { margin-top: 20px; }
-.setup-timeline { max-width: 780px; }
-.setup-timeline .reading-steps { counter-reset: setup; gap: 0; }
-.setup-timeline li { position: relative; counter-increment: setup; padding: 0 0 30px 56px; }
-.setup-timeline li::before { content: counter(setup, decimal-leading-zero); position: absolute; left: 0; top: 0; display: grid; place-items: center; background: var(--panel); color: var(--ink); width: 36px; aspect-ratio: 1; border-radius: 50%; font-variant-numeric: tabular-nums; }
+.setup-timeline .reading-steps { counter-reset: setup; gap: clamp(28px, 5vw, 64px); }
+.setup-timeline li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: clamp(16px, 4vw, 52px); align-items: center; counter-increment: setup; }
+.setup-copy::before { content: counter(setup, decimal-leading-zero); display: grid; place-items: center; margin-bottom: 10px; background: var(--panel); color: var(--ink); width: 36px; aspect-ratio: 1; border-radius: 50%; font-variant-numeric: tabular-nums; }
+.setup-media { display: block; border-radius: var(--frame-radius); padding: clamp(8px, 1.6vw, 18px); background: var(--panel); }
+.setup-media:hover { background: var(--selected); }
+.setup-copy h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); letter-spacing: -.04em; margin: 0; }
+.setup-media img { border-radius: 8px; }
+@media (max-width: 760px) { .setup-timeline li { grid-template-columns: 1fr; } }
 .provider-list { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .provider-list li { padding: clamp(17px, 3.2vw, 34px); border-radius: var(--frame-radius); background: var(--panel); }
 .provider-list li:last-child { grid-column: 1 / -1; }
@@ -244,7 +248,7 @@ h3 { font-size: clamp(1.25rem, 2.6vw, 2.03rem); font-weight: 650; letter-spacing
 [data-horizontal] .view-links { justify-content: center; }
 [data-scroll-story] { --workflow-inset: 16px; --workflow-travel: clamp(420px, 85svh, 760px); }
 [data-scroll-story]::after { content: ""; display: block; height: var(--workflow-travel); }
-[data-scroll-story] .workflow-sticky { position: sticky; top: calc(var(--header) + 1px + var(--workflow-inset)); }
+[data-scroll-story] .workflow-sticky { position: sticky; top: calc(var(--header) + var(--workflow-inset)); }
 [data-scroll-story] .heading { margin-bottom: clamp(14px, 2.2vh, 24px); }
 [data-scroll-story] .heading h2 { font-size: clamp(2.4rem, 4.6vw, 4.1rem); }
 [data-scroll-story] .workflow-demo { align-items: center; min-height: var(--workflow-body-height, 50svh); }

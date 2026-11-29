@@ -18,7 +18,7 @@ npm test
 npm run preview
 ```
 
-The build writes `dist/index.html` and `dist/zh-cn/index.html`, plus eight localized module pages under `features/` and static assets. No SPA fallback is needed. The main URL opens Simplified Chinese when the browser’s primary language is Chinese, otherwise English. The direct `/NeXus/zh-cn/` URL always serves Chinese. Both pages render without JavaScript; without it, automatic locale selection is unavailable, but appearance still follows `prefers-color-scheme`. There are no manual language or theme switches.
+The build writes `dist/index.html` and `dist/zh-cn/index.html`, plus localized module pages under `features/`, the illustrated first-launch guide under `guide/`, the AI provider directory under `ai/`, and static assets. No SPA fallback is needed. The main URL opens Simplified Chinese when the browser’s primary language is Chinese, otherwise English. The direct `/NeXus/zh-cn/` URL always serves Chinese. Both pages render without JavaScript; without it, automatic locale selection is unavailable, but appearance still follows `prefers-color-scheme`. There are no manual language or theme switches.
 
 ## Structure
 

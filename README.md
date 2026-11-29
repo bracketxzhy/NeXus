@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="website/public/media/nexus-wordmark.png" />
     <source media="(prefers-color-scheme: light)" srcset="website/public/media/nexus-wordmark-light.png" />
-    <img src="website/public/media/nexus-wordmark.png" alt="NeXus" width="240" />
+    <img src="website/public/media/nexus-wordmark.png" alt="NeXus" width="150" />
   </picture>
 </p>
 

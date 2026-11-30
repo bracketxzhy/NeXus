@@ -5,8 +5,8 @@ export const moduleCopy = {
     back: 'All features', more: 'Explore this feature', related: 'Explore more features', demo: 'Workflow preview with sample data',
     home: ['Start with what matters today.', [['Weather', 'Check current conditions and the seven-day forecast. You can opt to use your device location.'], ['Schedule', 'See today’s events and booked time, then open Calendar for the full schedule.'], ['Tasks', 'Check what’s coming up, how much work remains, and mark tasks complete.'], ['News and conflicts', 'Open relevant updates in Inbox and review scheduling conflicts when they appear.']]],
     inbox: ['Turn a message into a next step.', [
-      ['Find the original message', 'Review messages from connected accounts in one place. Filter by source, account, date, or unread status when you need to narrow down the list.'],
-      ['Review before you add', 'Check suggested tasks against the original message before confirming them. The source stays attached so you can revisit the context later.'],
+      ['Find the original message', 'AI helps sort messages from connected sources. Filter by source, account, date, or unread status to narrow down the list.'],
+      ['Decide only when needed', 'When AI is enabled, NeXus adds clear-cut tasks and events to the matching area of your workspace. It leaves uncertain items for you to decide.'],
     ]],
     calendar: ['Make room for what matters.', [
       ['Start with existing commitments', 'Add fixed events and unavailable time. Set your working hours and workload before generating a draft plan.'],
@@ -25,8 +25,8 @@ export const moduleCopy = {
     back: '所有功能', more: '深入了解', related: '探索更多功能', demo: '工作流程演示（示例数据）',
     home: ['先看今天最重要的事。', [['天气', '查看当前天气和未来七天预报，也可以选择使用设备定位。'], ['日程', '查看今天的安排与已占用的时间，再打开日历看完整日程。'], ['任务', '查看即将到期和剩余的任务，也可直接标记完成。'], ['动态与冲突', '在收件箱中打开相关动态，查看已经出现的日程冲突。']]],
     inbox: ['从一条消息，找到下一步。', [
-      ['找到原始消息', '在一处查看已连接账户的消息。需要缩小范围时，可按来源、账户、日期或未读状态筛选。'],
-      ['先核对，再加入任务', '对照原始消息审核建议任务，再决定是否采纳。任务会保留来源，方便日后查阅。'],
+      ['找到原始消息', 'AI 帮你整理已连接来源的消息。可按来源、账户、日期或未读状态缩小范围。'],
+      ['不确定时再由你决定', '启用 AI 后，NeXus 会将符合条件的任务和日程加入工作空间的对应模块，只有不确定的事项才交给你选择。'],
     ]],
     calendar: ['为重要的事留出时间。', [
       ['从已有安排出发', '添加固定日程和不可用时段，设定工作时间和预计工作量，再生成计划草稿。'],
